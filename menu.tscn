@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b8mbqwt5q6gw6"]
+
+[ext_resource type="Script" uid="uid://dgl6b5jt2u31x" path="res://menu.gd" id="1_lti8b"]
+[ext_resource type="Shader" uid="uid://csqi30gscg5y6" path="res://menu.gdshader" id="2_ouk20"]
+[ext_resource type="FontFile" uid="uid://bgunprrgwvnxs" path="res://PressStart2P-Regular.ttf" id="3_mae5d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ebum8"]
+shader = ExtResource("2_ouk20")
+shader_parameter/scanline_count = 400.0
+shader_parameter/speed = 1.0
+shader_parameter/background_color = Color(0.07, 0.07, 0.12, 1)
+shader_parameter/line_color = Color(0.1, 0.8, 0.5, 0.15)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x1eyi"]
+
+[node name="Menu" type="Control" unique_id=819184793]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lti8b")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=608517491]
+material = SubResource("ShaderMaterial_ebum8")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1920669150]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.5
+offset_top = -56.0
+offset_right = 138.5
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2076922284]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_mae5d")
+theme_override_font_sizes/font_size = 48
+text = "Pong do Campeonato"
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=899570340]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Aluno: Luís Felipe Castro de Oliveira"
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1815362497]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SAEP-JOG-BK8923"
+
+[node name="Button" type="Button" parent="." unique_id=1350208853]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 403.0
+offset_right = 1006.0
+offset_bottom = 439.0
+theme_override_fonts/font = ExtResource("3_mae5d")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x1eyi")
+text = "JOGAR"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
